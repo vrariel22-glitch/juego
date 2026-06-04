@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Brawl Online</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stars"></div>
+  <section id="authScreen" class="screen active">
+    <div class="heroCard glass">
+      <div class="badge">ONLINE 2D FIGHTER</div>
+      <h1>NEON BRAWL</h1>
+      <p>Creá tu cuenta, agregá amigos, armá sala y peleá contra oleadas, jefes y otros jugadores.</p>
+      <div class="authGrid">
+        <form id="loginForm" class="panelForm">
+          <h2>Entrar</h2>
+          <input id="loginUser" placeholder="Usuario" autocomplete="username" />
+          <input id="loginPass" placeholder="Contraseña" type="password" autocomplete="current-password" />
+          <button type="submit">Iniciar sesión</button>
+        </form>
+        <form id="registerForm" class="panelForm accentPanel">
+          <h2>Registrarse</h2>
+          <input id="regUser" placeholder="Usuario nuevo" autocomplete="username" />
+          <input id="regPass" placeholder="Contraseña" type="password" autocomplete="new-password" />
+          <button type="submit">Crear cuenta</button>
+        </form>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </div>
+  </section>
+
+  <section id="lobbyScreen" class="screen">
+    <header class="topbar glass">
+      <div>
+        <span class="badge">LOBBY</span>
+        <h2 id="welcomeTitle">Bienvenido</h2>
+      </div>
+      <div class="topActions">
+        <button id="refreshBtn" class="ghost">Actualizar</button>
+        <button id="logoutBtn" class="danger ghost">Salir</button>
+      </div>
+    </header>
+
+    <main class="lobbyGrid">
+      <section class="glass card profileCard">
+        <h3>Tu personaje</h3>
+        <div class="avatarBig" id="avatarPreview">⚔</div>
+        <div id="profileStats" class="stats"></div>
+        <button id="quickRoomBtn">Crear sala rápida</button>
+      </section>
+
+      <section class="glass card">
+        <h3>Crear sala</h3>
+        <div class="createRoom">
+          <input id="roomName" placeholder="Nombre de sala" />
+          <input id="roomPass" placeholder="Contraseña opcional" />
+          <label class="mini"><input id="pvpToggle" type="checkbox" checked /> PvP activado</label>
+          <select id="maxPlayers">
+            <option value="4">4 jugadores</option>
+            <option value="6" selected>6 jugadores</option>
+            <option value="8">8 jugadores</option>
+            <option value="10">10 jugadores</option>
+          </select>
+          <button id="createRoomBtn">Crear y entrar</button>
+        </div>
+      </section>
+
+      <section class="glass card roomsCard">
+        <h3>Salas online</h3>
+        <div id="roomsList" class="list"></div>
+      </section>
+
+      <section class="glass card socialCard">
+        <h3>Amigos</h3>
+        <div class="inlineForm">
+          <input id="friendName" placeholder="Nombre de usuario" />
+          <button id="addFriendBtn">Añadir</button>
+        </div>
+        <div id="friendRequests" class="list miniList"></div>
+        <div id="friendsList" class="list miniList"></div>
+      </section>
+
+      <section class="glass card leaderCard">
+        <h3>Ranking global</h3>
+        <div id="leaderboard" class="list"></div>
+      </section>
+
+      <section class="glass card settingsCard">
+        <h3>Configuración</h3>
+        <label>Gráficos
+          <select id="graphicsQuality">
+            <option value="low">Bajo</option>
+            <option value="medium" selected>Medio</option>
+            <option value="high">Alto</option>
+          </select>
+        </label>
+        <label><input id="particlesToggle" type="checkbox" checked /> Partículas</label>
+        <label><input id="shakeToggle" type="checkbox" checked /> Sacudida de cámara</label>
+        <label>Volumen ambiente
+          <input id="ambientVolume" type="range" min="0" max="100" value="25" />
+        </label>
+      </section>
+    </main>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+    <div id="hud" class="hud">
+      <div class="hudLeft glass">
+        <div class="hudName" id="hudName">Jugador</div>
+        <div class="bar"><span id="hpBar"></span><b id="hpText">HP</b></div>
+        <div class="bar energy"><span id="energyBar"></span><b id="energyText">ENERGÍA</b></div>
+        <div id="hudStats"></div>
+      </div>
+      <div class="hudCenter glass">
+        <div id="roomHud">Arena</div>
+        <div class="controlsLine">WASD mover · J atacar · K habilidad · L/Shift dash · E cofre · R poción</div>
+      </div>
+      <div class="hudRight glass">
+        <button id="leaveGameBtn" class="danger ghost">Salir</button>
+        <button id="spawnBossBtn" class="ghost">Invocar jefe</button>
+        <button id="fullscreenBtn" class="ghost">Pantalla completa</button>
+      </div>
+    </div>
+    <aside id="gamePanel" class="glass">
+      <h3>Ranking sala</h3>
+      <div id="roomRank"></div>
+      <h3>Chat</h3>
+      <div id="chatBox"></div>
+      <div class="inlineForm chatForm">
+        <input id="chatInput" placeholder="Mensaje..." maxlength="160" />
+        <button id="sendChatBtn">Enviar</button>
+      </div>
+    </aside>
+    <div id="eventFeed"></div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
